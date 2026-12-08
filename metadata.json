@@ -1,0 +1,6 @@
+{
+  "name": "Vasuki-Indicus MotionVerse",
+  "description": "Zero-suit browser AI Motion Capture, YouTube choreography biomechanics lab, 3D skeletal viewport, and Xbox UE5/Unity .BVH animation bridge.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

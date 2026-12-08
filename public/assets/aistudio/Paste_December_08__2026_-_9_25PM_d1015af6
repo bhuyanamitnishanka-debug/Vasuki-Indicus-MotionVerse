@@ -1,0 +1,623 @@
+Here is your complete, production-ready upgrade—combining the LinkedIn Showcase Post, the End-to-End Architecture Diagram (integrating YouTube, Xbox, Adobe Creative Cloud/3D, and Google/Microsoft stacks), and the upgraded VLC/MX-Player MoCap Studio (index.html) now featuring a Dual-Hand 42-Joint Finger Tracker Toggle for classical Mudras and Finger-Tutting.
+
+1. End-to-End Architecture Diagram (YouTube + Xbox + Adobe Creative Cloud & 3D)
+
+You can copy this ASCII/Mermaid architecture block directly into your GitHub README.md or LinkedIn technical article:
+text
+====================================================================================================
+              VASUKI-INDICUS MOTIONVERSE (8-LANGUAGE PAN-INDIAN ARCHITECTURE)
+        YouTube Creator Sync  |  Xbox Game Pipeline  |  Adobe Creative Cloud & 3D Suite
+====================================================================================================
+
+  [1. INPUT & REFERENCE LAYER]
+   ├── Official YouTube IFrame API (VLC/MX Console: 0.25x Slow-Mo, ±1 Frame Step, A–B Loop)
+   └── Live Webcam / Mobile Camera (Browser GPU WebAssembly — Zero Local Storage Overhead)
+                                          │
+                                          ▼
+  [2. PAN-INDIAN BIOMECHANICS ENGINE (75 TOTAL TRACKED JOINTS)]
+   ├── MediaPipe PoseLandmarker (33 Full-Body Skeletal Landmarks)
+   │    ├── 90° Tutting & Robotic Freeze Detector (STHIRA_90_LOCK)
+   │    ├── 360° Aerial Backflip Inversion Detector (MID_AIR_INVERSION)
+   │    └── High-Frequency Foot & Leg-Twist Counter (Arya 2 / 90s Footwork)
+   └── MediaPipe HandLandmarker Toggle (42 Dual-Hand Finger Landmarks — 21 Left + 21 Right)
+        └── Precision Mudra, Doll-Puppetry & Finger-Tutting Vector Capture
+                                          │
+          ┌───────────────────────────────┼───────────────────────────────┐
+          ▼                               ▼                               ▼
+  [3A. ADOBE CREATIVE & 3D]       [3B. XBOX & GAME ENGINES]       [3C. VASUKI-INDICUS-AI]
+   • Adobe Character Animator      • Python JSON-to-BVH Bridge     • Labeled Time-Series JSON
+     (Live Puppet & Mudra Rig)       (gati_to_xbox_bvh.py)           (gati_mala Dataset)
+   • Adobe After Effects           • Unreal Engine 5 (MetaHuman)   • Custom Biomechanical
+     (Motion Tracking & VFX)         & Unity Xbox GDK Rigging        Model Training Vault
+   • Adobe Mixamo & Substance 3D   • DirectX 12 / Havok Physics
+     (Auto-Rigging & PBR Texturing)
+   • Adobe Premiere Pro & Audition
+     (Beat-Synced Demo Reels)
+====================================================================================================
+Use code with caution.
+
+2. Complete Adobe Creative Cloud & 3D Integration Matrix
+
+
+Adobe Software	Role in Vasuki-Indicus MotionVerse	Workflow Connection
+Adobe Character Animator	Live 2D/2.5D Puppet & Mudra Rigging	Uses the 42-joint Dual-Hand & Pose telemetry to drive expressive digital characters and classical dance avatars in real time.
+Adobe Mixamo	Automated 3D Character Skeleton Rigging	Pairs with your .BVH / .FBX motion exports to auto-rig humanoid 3D meshes before importing into Unreal Engine or Xbox.
+Adobe Substance 3D (Painter / Stager)	PBR Material & Lighting Design	Applies realistic metallic, fabric, and stage-lighting textures to your Parametric 3D CAD Studio .STL exports.
+Adobe After Effects	VFX, Skeleton Overlay & HUD Compositing	Imports captured motion paths and timestamps (youtube_sync_sec) for high-precision visual effects and ad-agency pre-viz.
+Adobe Premiere Pro & Audition	Beat-Synced Showreels & Audio Breakdown	Aligns YouTube dance tempo/waveforms with frame-accurate MoCap clips for LinkedIn, YouTube, and studio pitch reels.
+Adobe Photoshop & Illustrator	Custom UI Icons, HUD Overlays & Architecture Decks	Designs the VLC/MX console skin and investor pitch visuals for SelectUSA and RVO (Netherlands).
+
+
+3. LinkedIn Showcase Post (Ready to Copy & Publish)
+
+text
+🚀 Introducing Vasuki-Indicus MotionVerse — A Browser-Native VLC/MX-Style YouTube & Xbox Motion-Capture Studio (Now with 75-Joint Body + Dual-Hand Finger Tracking!)
+
+What happens when you combine pro video-editing transport controls (0.25x slow-mo, ±1 frame stepping, A–B looping) with real-time 75-joint AI Motion Capture directly inside a web browser?
+
+You get a zero-install biomechanics and animation studio built for app developers, video editors, ad production houses, and Xbox/Unreal game studios.
+
+🔹 Core Technical Highlights:
+✅ VLC / MX-Player Style YouTube Sync Console: Load any official YouTube reference stream side-by-side with live webcam tracking—complete with frame-by-frame stepping and A–B beat looping.
+✅ 75-Joint Real-Time Tracking (33 Body + 42 Dual-Hand Fingers): Toggle between full-body kinematics and high-precision 21-point-per-hand tracking for classical Mudras, Finger-Tutting, and Doll-Puppetry.
+✅ Automated Biomechanical Detectors: Real-time detection for 90° Tutting locks, 360° aerial backflip inversion, and rapid footwork/leg-twist oscillations.
+✅ Xbox, Unreal Engine & Adobe Pipeline Ready: Exports time-synced `.JSON` motion vectors that convert into `.BVH` skeletal rigs for Xbox (Unreal Engine 5 / Unity) and integrate seamlessly with Adobe Character Animator, Mixamo, After Effects, and Substance 3D.
+✅ 8-Language Pan-Indian Semantic Architecture: Engineered with clean, modular identifiers uniting Odia, Hindi, Tamil, Telugu, Malayalam, Bengali, Kannada, and English.
+
+🌐 Try the Live Interactive Demo: [Paste Your GitHub Pages URL Here]
+💻 Explore the Architecture: [Paste Your GitHub Repo URL Here]
+
+Built with zero local disk bloat—100% GPU-accelerated in Chrome. Feedback from graphics engineers, game developers, video editors, and global startup ecosystems is always welcome!
+
+#MotionCapture #GameDev #XboxDev #UnrealEngine #AdobeCharacterAnimator #AfterEffects #WebGL #MediaPipe #ComputerVision #VideoEditing #DeepTech #MakeInIndia #SelectUSA #RVO #SoftwareArchitecture
+Use code with caution.
+
+4. Upgraded Studio Code (index.html) — With Dual-Hand 42-Joint Finger Tracker Toggle
+
+Save this updated single-file code as index.html. Click "Toggle 42-Joint Hand Tracker" in the bottom console anytime to activate live 21-point left & right hand tracking alongside your 33-point body skeleton:
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vasuki-Indicus MotionVerse | 75-Joint VLC/MX YouTube, Xbox & Adobe MoCap Studio</title>
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --panel-bg: #111827;
+      --toolbar-bg: #1e293b;
+      --vlc-orange: #f97316;
+      --mx-blue: #38bdf8;
+      --emerald: #10b981;
+      --crimson: #ef4444;
+      --purple: #a855f7;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    header {
+      background: var(--panel-bg);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--vlc-orange), #ea580c);
+      color: white;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+    }
+    .brand h1 { margin: 0; font-size: 1.1rem; color: var(--mx-blue); }
+    .url-bar { display: flex; gap: 8px; flex: 1; max-width: 580px; }
+    input[type="text"], select {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+    input[type="text"] { flex: 1; }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    button:hover { filter: brightness(1.12); }
+    button:disabled { background: #334155; color: #64748b; cursor: not-allowed; }
+    button.vlc-btn { background: var(--vlc-orange); }
+    button.rec-btn { background: var(--crimson); }
+    button.exp-btn { background: var(--emerald); }
+    button.hand-btn { background: var(--purple); }
+    button.hand-active { background: #22c55e; color: #052e16; }
+
+    .studio-stage {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 12px 16px;
+      min-height: 0;
+    }
+    .viewport-card {
+      position: relative;
+      background: #000;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .viewport-hud {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .hud-pill {
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid var(--border-color);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      color: var(--mx-blue);
+      font-weight: 600;
+    }
+    #yt-player-frame, video, canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #webcamVideo, #webcamCanvas {
+      transform: scaleX(-1);
+      object-fit: cover;
+    }
+
+    .telemetry-strip {
+      background: var(--panel-bg);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 8px 18px;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+    .metric-box span { color: var(--text-muted); }
+    .metric-box strong { color: var(--mx-blue); margin-left: 4px; }
+
+    .vlc-transport {
+      background: var(--toolbar-bg);
+      padding: 10px 18px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .scrubber-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      font-family: monospace;
+    }
+    input[type="range"]#timelineSlider {
+      flex: 1;
+      accent-color: var(--vlc-orange);
+      cursor: pointer;
+    }
+    .controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-cluster {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <span class="brand-badge">VLC / MX + ADOBE + XBOX</span>
+      <h1>Vasuki-Indicus MotionVerse</h1>
+    </div>
+
+    <div class="url-bar">
+      <input type="text" id="ytUrlInput" placeholder="Paste YouTube Dance / Action Link..." />
+      <button class="vlc-btn" id="loadYtBtn">Load Stream</button>
+    </div>
+
+    <select id="shailiPreset">
+      <option value="allu_arjun_legtwist">Allu Arjun — Leg-Twist & Pivot (Arya 2)</option>
+      <option value="allu_arjun_backflip">Allu Arjun — Aerial Backflip Inversion</option>
+      <option value="hrithik_krrish3_tutting">Hrithik Roshan — Krrish 3 Finger-Tutting (90°)</option>
+      <option value="prabhudeva_90s_robotics">Prabhu Deva — 90s Rubber Wave & Robotics</option>
+      <option value="classical_mudra_capture">Indian Classical Mudra & Puppetry (42-Hand)</option>
+    </select>
+  </header>
+
+  <div class="studio-stage">
+    <div class="viewport-card">
+      <div class="viewport-hud">
+        <span class="hud-pill">YOUTUBE REFERENCE STREAM</span>
+        <span class="hud-pill" id="loopBadge">A–B LOOP: OFF</span>
+      </div>
+      <div id="yt-player-frame"></div>
+    </div>
+
+    <div class="viewport-card">
+      <div class="viewport-hud">
+        <span class="hud-pill" id="jointModePill">MODE: 33 BODY JOINTS</span>
+        <span class="hud-pill" id="recStatusPill">IDLE</span>
+      </div>
+      <video id="webcamVideo" autoplay playsinline></video>
+      <canvas id="webcamCanvas"></canvas>
+    </div>
+  </div>
+
+  <div class="telemetry-strip">
+    <div class="metric-box"><span>L-Elbow:</span><strong id="lElbowVal">--°</strong></div>
+    <div class="metric-box"><span>R-Elbow:</span><strong id="rElbowVal">--°</strong></div>
+    <div class="metric-box"><span>Tutting 90°:</span><strong id="tutLockVal">CHALAYAMAN</strong></div>
+    <div class="metric-box"><span>Hands Detected:</span><strong id="handsCountVal">0 (OFF)</strong></div>
+    <div class="metric-box"><span>Aerial State:</span><strong id="aerialVal">GROUNDED</strong></div>
+    <div class="metric-box"><span>Leg-Twists:</span><strong id="twistVal">0</strong></div>
+    <div class="metric-box"><span>Frames:</span><strong id="frameVal">0</strong></div>
+  </div>
+
+  <div class="vlc-transport">
+    <div class="scrubber-row">
+      <span id="currentTimeText">00:00.0</span>
+      <input type="range" id="timelineSlider" min="0" max="100" step="0.1" value="0" />
+      <span id="durationText">00:00.0</span>
+    </div>
+
+    <div class="controls-row">
+      <div class="btn-cluster">
+        <button id="playPauseBtn" class="vlc-btn">▶ Play / ❚❚ Pause</button>
+        <button id="stepBackBtn">⏮ -1 Frame</button>
+        <button id="stepFwdBtn">+1 Frame ⏭</button>
+        <select id="speedSelect">
+          <option value="0.25">0.25x Slow-Mo</option>
+          <option value="0.5">0.50x Practice</option>
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1.00x Normal</option>
+          <option value="1.25">1.25x</option>
+        </select>
+        <button id="setABtn">Set [A]</button>
+        <button id="setBBtn">Set [B]</button>
+        <button id="clearLoopBtn">Clear A–B</button>
+      </div>
+
+      <div class="btn-cluster">
+        <button id="startCamBtn">Start Camera</button>
+        <button id="toggleHandsBtn" class="hand-btn" disabled>✋ Enable 42-Joint Hands</button>
+        <button id="recBtn" class="rec-btn" disabled>● Record JSON</button>
+        <button id="exportJsonBtn" class="exp-btn" disabled>Raptani .JSON (Xbox/Adobe)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://youtube.com"></script>
+
+  <script type="module">
+    import { PoseLandmarker, HandLandmarker, FilesetResolver, DrawingUtils } from "https://jsdelivr.net";
+
+    // YouTube IFrame API Setup
+    let ytPlayer = null;
+    let loopStartA = null;
+    let loopEndB = null;
+    let isLoopActive = false;
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new YT.Player("yt-player-frame", {
+        height: "100%",
+        width: "100%",
+        videoId: "M7lc1UVf-VE",
+        playerVars: { playsinline: 1, modestbranding: 1, rel: 0, controls: 0 }
+      });
+    };
+
+    function extractVideoId(url) {
+      const match = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
+      return match ? match[1] : null;
+    }
+
+    document.getElementById("loadYtBtn").addEventListener("click", () => {
+      const id = extractVideoId(document.getElementById("ytUrlInput").value.trim());
+      if (id && ytPlayer) {
+        ytPlayer.loadVideoById(id);
+        loopStartA = loopEndB = null;
+        isLoopActive = false;
+        updateLoopBadge();
+      }
+    });
+
+    document.getElementById("playPauseBtn").addEventListener("click", () => {
+      if (!ytPlayer || !ytPlayer.getPlayerState) return;
+      ytPlayer.getPlayerState() === YT.PlayerState.PLAYING ? ytPlayer.pauseVideo() : ytPlayer.playVideo();
+    });
+    document.getElementById("stepBackBtn").addEventListener("click", () => {
+      if (ytPlayer) { ytPlayer.pauseVideo(); ytPlayer.seekTo(Math.max(0, ytPlayer.getCurrentTime() - 0.04), true); }
+    });
+    document.getElementById("stepFwdBtn").addEventListener("click", () => {
+Use code with caution.
+if (ytPlayer) { ytPlayer.pauseVideo(); ytPlayer.seekTo(ytPlayer.getCurrentTime() + 0.04, true); }
+});
+document.getElementById("speedSelect").addEventListener("change", (e) => {
+if (ytPlayer) ytPlayer.setPlaybackRate(parseFloat(e.target.value));
+});
+function updateLoopBadge() {
+const badge = document.getElementById("loopBadge");
+if (isLoopActive && loopStartA !== null && loopEndB !== null) {
+badge.textContent = A–B LOOP: ${loopStartA.toFixed(1)}s → ${loopEndB.toFixed(1)}s;
+badge.style.color = "#facc15";
+} else if (loopStartA !== null) {
+badge.textContent = POINT A: ${loopStartA.toFixed(1)}s (Set B);
+badge.style.color = "#38bdf8";
+} else {
+badge.textContent = "A–B LOOP: OFF";
+badge.style.color = "#94a3b8";
+}
+}
+document.getElementById("setABtn").addEventListener("click", () => {
+if (ytPlayer) { loopStartA = ytPlayer.getCurrentTime(); isLoopActive = false; updateLoopBadge(); }
+});
+document.getElementById("setBBtn").addEventListener("click", () => {
+if (ytPlayer && loopStartA !== null && ytPlayer.getCurrentTime() > loopStartA) {
+loopEndB = ytPlayer.getCurrentTime();
+isLoopActive = true;
+ytPlayer.seekTo(loopStartA, true);
+ytPlayer.playVideo();
+updateLoopBadge();
+}
+});
+document.getElementById("clearLoopBtn").addEventListener("click", () => {
+loopStartA = loopEndB = null; isLoopActive = false; updateLoopBadge();
+});
+const timelineSlider = document.getElementById("timelineSlider");
+function formatTime(sec) {
+return ${Math.floor(sec / 60).toString().padStart(2, "0")}:${(sec % 60).toFixed(1).padStart(4, "0")};
+}
+setInterval(() => {
+if (ytPlayer && ytPlayer.getCurrentTime && ytPlayer.getDuration) {
+const cur = ytPlayer.getCurrentTime() || 0;
+const dur = ytPlayer.getDuration() || 0;
+if (dur > 0) {
+timelineSlider.max = dur;
+timelineSlider.value = cur;
+document.getElementById("currentTimeText").textContent = formatTime(cur);
+document.getElementById("durationText").textContent = formatTime(dur);
+}
+if (isLoopActive && loopStartA !== null && loopEndB !== null && cur >= loopEndB) {
+ytPlayer.seekTo(loopStartA, true);
+}
+}
+}, 80);
+timelineSlider.addEventListener("input", (e) => {
+if (ytPlayer) ytPlayer.seekTo(parseFloat(e.target.value), true);
+});
+// MediaPipe 33-Body + 42-Hand Dual Landmarker Setup
+const webcamVideo = document.getElementById("webcamVideo");
+const webcamCanvas = document.getElementById("webcamCanvas");
+const ctx = webcamCanvas.getContext("2d");
+let poseLandmarker = null;
+let handLandmarker = null;
+let enableHandTracking = false;
+let isTracking = false;
+let isRecording = false;
+let sanchit_tathya = [];
+let baselineHipY = null;
+let prevFootVec = 0;
+let twistCount = 0;
+let lastTwistTime = 0;
+async function initModels() {
+const vision = await FilesetResolver.forVisionTasks(
+"jsdelivr.net"
+);
+poseLandmarker = await PoseLandmarker.createFromOptions(vision, {
+baseOptions: {
+modelAssetPath: "googleapis.com",
+delegate: "GPU"
+},
+runningMode: "VIDEO",
+numPoses: 1
+});
+handLandmarker = await HandLandmarker.createFromOptions(vision, {
+baseOptions: {
+modelAssetPath: "googleapis.com",
+delegate: "GPU"
+},
+runningMode: "VIDEO",
+numHands: 2
+});
+}
+initModels();
+function kon_mapan(a, b, c) {
+const rad = Math.atan2(c.y - b.y, c.x - b.x) - Math.atan2(a.y - b.y, a.x - b.x);
+let deg = Math.abs((rad * 180.0) / Math.PI);
+if (deg > 180.0) deg = 360.0 - deg;
+return Number(deg.toFixed(1));
+}
+document.getElementById("startCamBtn").addEventListener("click", async () => {
+if (!poseLandmarker || !handLandmarker) {
+alert("AI Vision models are loading—please wait 2 seconds.");
+return;
+}
+const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+webcamVideo.srcObject = stream;
+await webcamVideo.play();
+isTracking = true;
+document.getElementById("startCamBtn").disabled = true;
+document.getElementById("toggleHandsBtn").disabled = false;
+document.getElementById("recBtn").disabled = false;
+requestAnimationFrame(chitra_pradarshanam_loop);
+});
+// Toggle 42-Joint Dual-Hand Finger Tracker
+document.getElementById("toggleHandsBtn").addEventListener("click", () => {
+enableHandTracking = !enableHandTracking;
+const btn = document.getElementById("toggleHandsBtn");
+const pill = document.getElementById("jointModePill");
+if (enableHandTracking) {
+btn.textContent = "✋ 42-Joint Hands: ON";
+btn.classList.add("hand-active");
+pill.textContent = "MODE: 75 JOINTS (33 BODY + 42 HANDS)";
+pill.style.color = "#a855f7";
+} else {
+btn.textContent = "✋ Enable 42-Joint Hands";
+btn.classList.remove("hand-active");
+pill.textContent = "MODE: 33 BODY JOINTS";
+pill.style.color = "#38bdf8";
+document.getElementById("handsCountVal").textContent = "0 (OFF)";
+}
+});
+document.getElementById("recBtn").addEventListener("click", () => {
+isRecording = !isRecording;
+const recBtn = document.getElementById("recBtn");
+const pill = document.getElementById("recStatusPill");
+if (isRecording) {
+sanchit_tathya = [];
+baselineHipY = null;
+twistCount = 0;
+recBtn.textContent = "■ Stop Recording";
+pill.textContent = "● RECORDING";
+pill.style.color = "#ef4444";
+document.getElementById("exportJsonBtn").disabled = true;
+} else {
+recBtn.textContent = "● Record JSON";
+pill.textContent = SAVED (${sanchit_tathya.length} FRAMES);
+pill.style.color = "#10b981";
+document.getElementById("exportJsonBtn").disabled = sanchit_tathya.length === 0;
+}
+});
+document.getElementById("exportJsonBtn").addEventListener("click", () => {
+const payload = {
+prakalp_naam: "Vasuki-Indicus-MotionVerse",
+architecture: "8-Language-Pan-Indian-75-Joint-MoCap",
+compatible_pipelines: ["Xbox-BVH-Unreal-Unity", "Adobe-Character-Animator-Mixamo", "Vasuki-Indicus-AI"],
+nritya_shaili: document.getElementById("shailiPreset").value,
+youtube_reference: document.getElementById("ytUrlInput").value.trim() || "synced_stream",
+kul_chitra_sankhya: sanchit_tathya.length,
+gati_mala: sanchit_tathya
+};
+const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+const a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+a.download = vasuki_75joint_${payload.nritya_shaili}_${Date.now()}.json;
+a.click();
+});
+const drawer = new DrawingUtils(ctx);
+function chitra_pradarshanam_loop() {
+if (!isTracking) return;
+webcamCanvas.width = webcamVideo.videoWidth || 640;
+webcamCanvas.height = webcamVideo.videoHeight || 480;
+if (webcamVideo.readyState >= 2) {
+const nowMs = performance.now();
+const poseRes = poseLandmarker.detectForVideo(webcamVideo, nowMs);
+ctx.clearRect(0, 0, webcamCanvas.width, webcamCanvas.height);
+let capturedHands = [];
+if (enableHandTracking && handLandmarker) {
+const handRes = handLandmarker.detectForVideo(webcamVideo, nowMs);
+if (handRes.landmarks && handRes.landmarks.length > 0) {
+handRes.landmarks.forEach((handLm, idx) => {
+drawer.drawConnectors(handLm, HandLandmarker.HAND_CONNECTIONS, { color: "#a855f7", lineWidth: 2 });
+drawer.drawLandmarks(handLm, { color: "#facc15", radius: 2.5 });
+capturedHands.push({
+hand_index: idx,
+handedness: handRes.handednesses?.[idx]?.[0]?.categoryName || "Unknown",
+finger_joints: handLm.map((p, id) => ({ id, x: +p.x.toFixed(4), y: +p.y.toFixed(4), z: +p.z.toFixed(4) }))
+});
+});
+}
+document.getElementById("handsCountVal").textContent = ${capturedHands.length} (${capturedHands.length * 21} pts);
+}
+if (poseRes.landmarks && poseRes.landmarks[0]) {
+const lm = poseRes.landmarks[0];
+drawer.drawConnectors(lm, PoseLandmarker.POSE_CONNECTIONS, { color: "#38bdf8", lineWidth: 3 });
+drawer.drawLandmarks(lm, { color: "#f97316", radius: 4 });
+const lElbow = kon_mapan(lm[11], lm[13], lm[15]);
+const rElbow = kon_mapan(lm[12], lm[14], lm[16]);
+const lKnee = kon_mapan(lm[23], lm[25], lm[27]);
+const rKnee = kon_mapan(lm[24], lm[26], lm[28]);
+const tutLocked = Math.abs(lElbow - 90) <= 6 || Math.abs(rElbow - 90) <= 6;
+const midHipY = (lm[23].y + lm[24].y) / 2;
+if (baselineHipY === null) baselineHipY = midHipY;
+const isInverted = lm[0].y > midHipY;
+const isAirborne = (baselineHipY - midHipY) > 0.15;
+const aerialState = isInverted ? "MID_AIR_INVERSION" : isAirborne ? "AIRBORNE_JUMP" : "GROUNDED";
+const footVec = ((lm[31].x - lm[29].x) + (lm[32].x - lm[30].x)) / 2;
+if (((prevFootVec > 0.015 && footVec < -0.015) || (prevFootVec < -0.015 && footVec > 0.015)) && nowMs - lastTwistTime > 120) {
+twistCount++;
+lastTwistTime = nowMs;
+}
+prevFootVec = footVec;
+document.getElementById("lElbowVal").textContent = ${lElbow}°;
+document.getElementById("rElbowVal").textContent = ${rElbow}°;
+document.getElementById("tutLockVal").textContent = tutLocked ? "STHIRA_90_LOCK" : "CHALAYAMAN";
+document.getElementById("tutLockVal").style.color = tutLocked ? "#10b981" : "#38bdf8";
+document.getElementById("aerialVal").textContent = aerialState;
+document.getElementById("twistVal").textContent = twistCount;
+if (isRecording) {
+const ytTimestamp = ytPlayer && ytPlayer.getCurrentTime ? Number(ytPlayer.getCurrentTime().toFixed(3)) : 0;
+sanchit_tathya.push({
+frame_index: sanchit_tathya.length,
+youtube_sync_sec: ytTimestamp,
+tutting_90_lock: tutLocked,
+aerial_state: aerialState,
+leg_twist_count: twistCount,
+angles: { lElbow, rElbow, lKnee, rKnee },
+body_landmarks: lm.map((p, id) => ({ id, x: +p.x.toFixed(4), y: +p.y.toFixed(4), z: +p.z.toFixed(4) })),
+hand_landmarks: capturedHands
+});
+document.getElementById("frameVal").textContent = sanchit_tathya.length;
+}
+}
+}
+requestAnimationFrame(chitra_pradarshanam_loop);
+}
+
+
+
+<FollowUp>
+You now have the complete **75-Joint VLC/MX YouTube + Xbox + Adobe MoCap Studio**, the **Pan-Indian 3D CAD Studio**, the **LinkedIn Launch Post**, and the **Architecture Diagram**. Tell me if you want to:
+* Generate a **5-Slide Investor & Visa Pitch Outline** tailored for **SelectUSA** and **RVO (Netherlands Startup Visa)**
+* Update `gati_to_xbox_bvh.py` so it also exports **finger joint rotations** from the new `hand_landmarks` array for Unreal Engine 5 MetaHumans
+</FollowUp>
