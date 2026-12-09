@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { Maximize2, Minimize2, RotateCcw } from 'lucide-react';
+import { Glasses, Maximize2, Minimize2, RotateCcw } from 'lucide-react';
 import { CameraPreset, LandmarkPoint, RigViewMode } from '../types/motion';
 
 interface ThreeRigViewportProps {
@@ -70,10 +70,17 @@ export const ThreeRigViewport: React.FC<ThreeRigViewportProps> = ({
   const [isExpanded, setIsExpanded] = useState(false);
   const [dockCollapsed, setDockCollapsed] = useState(false);
   const [contextLost, setContextLost] = useState(false);
+  const [xrSupported, setXrSupported] = useState(false);
+  const [xrActive, setXrActive] = useState(false);
+  const [xrNotice, setXrNotice] = useState<string | null>(null);
 
   const rigModeRef = useRef(rigMode);
   const enableHandsRef = useRef(enableHands);
   const transitionActiveRef = useRef(false);
+  const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
+  const activeXrSessionRef = useRef<XRSession | null>(null);
+  const xrTickRef = useRef<(() => void) | null>(null);
+  const resumeStandardLoopRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     rigModeRef.current = rigMode;
@@ -82,6 +89,76 @@ export const ThreeRigViewport: React.FC<ThreeRigViewportProps> = ({
   useEffect(() => {
     enableHandsRef.current = enableHands;
   }, [enableHands]);
+
+  useEffect(() => {
+    let cancelled = false;
+    const xr = navigator.xr;
+    if (xr && typeof xr.isSessionSupported === 'function') {
+      xr.isSessionSupported('immersive-vr')
+        .then((supported) => {
+          if (!cancelled) setXrSupported(Boolean(supported));
+        })
+        .catch(() => {
+          if (!cancelled) setXrSupported(false);
+        });
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const handleToggleVr = async () => {
+    setXrNotice(null);
+    const renderer = rendererRef.current;
+    const xr = navigator.xr;
+
+    if (activeXrSessionRef.current) {
+      try {
+        await activeXrSessionRef.current.end();
+      } catch {
+        // Ignore end errors
+      }
+      return;
+    }
+
+    if (!xr || !renderer) {
+      setRigMode('hologram');
+      setXrNotice('WebXR headset unavailable in this browser — switched to 3D Hologram Stage.');
+      return;
+    }
+
+    try {
+      const supported = await xr.isSessionSupported('immersive-vr');
+      if (!supported) {
+        setRigMode('hologram');
+        setXrNotice('No VR headset detected — switched to 3D Hologram Stage preview.');
+        return;
+      }
+
+      const session = await xr.requestSession('immersive-vr', {
+        optionalFeatures: ['local-floor', 'bounded-floor'],
+      });
+      activeXrSessionRef.current = session;
+      setRigMode('hologram');
+      setXrActive(true);
+
+      const onSessionEnd = () => {
+        activeXrSessionRef.current = null;
+        setXrActive(false);
+        renderer.setAnimationLoop(null);
+        resumeStandardLoopRef.current?.();
+      };
+      session.addEventListener('end', onSessionEnd);
+
+      await renderer.xr.setSession(session);
+      if (xrTickRef.current) {
+        renderer.setAnimationLoop(xrTickRef.current);
+      }
+    } catch {
+      setRigMode('hologram');
+      setXrNotice('WebXR session could not start — using browser 3D Hologram Stage.');
+    }
+  };
 
   const applyCameraPreset = (preset: CameraPreset) => {
     setCameraPreset(preset);
@@ -126,6 +203,8 @@ export const ThreeRigViewport: React.FC<ThreeRigViewportProps> = ({
     renderer.setSize(width, height);
     renderer.shadowMap.enabled = !isSoftwareGl;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.xr.enabled = true;
+    rendererRef.current = renderer;
     container.appendChild(renderer.domElement);
 
     const onContextLost = (e: Event) => {
@@ -388,15 +467,44 @@ export const ThreeRigViewport: React.FC<ThreeRigViewportProps> = ({
       }
       const yOffset = Number.isFinite(minY) ? 0.05 - Math.min(minY, 0.25) : 0;
 
-      // Update bone cylinders
-      const isMannequin = rigModeRef.current === 'mannequin';
+      // Update bone cylinders & visual style (Mannequin | Bones | Hologram)
+      const mode = rigModeRef.current;
+      const isMannequin = mode === 'mannequin';
+      const isHologram = mode === 'hologram';
+
       chestGroup.visible = isMannequin;
       pelvisGroup.visible = isMannequin;
-      headGroup.scale.setScalar(isMannequin ? 1 : 0.72);
+      headGroup.scale.setScalar(isMannequin ? 1 : isHologram ? 0.82 : 0.72);
 
-      // Tint ring accent amber when 90-degree tutting lock engages
-      ringMat.color.set(isTuttingLockedRef.current ? '#F59E0B' : '#06B6D4');
-      ringMat.emissive.set(isTuttingLockedRef.current ? '#D97706' : '#0891B2');
+      if (isHologram) {
+        limbMat.color.set('#00F0FF');
+        limbMat.emissive.set('#0891B2');
+        limbMat.emissiveIntensity = 0.9;
+        limbMat.roughness = 0.15;
+        limbMat.metalness = 0.35;
+        limbMat.wireframe = true;
+
+        jointMat.color.set('#FF6B00');
+        jointMat.emissive.set('#EA580C');
+        jointMat.emissiveIntensity = 0.85;
+        gridMat.opacity = 0.78;
+      } else {
+        limbMat.color.set('#38BDF8');
+        limbMat.emissive.set('#000000');
+        limbMat.emissiveIntensity = 0;
+        limbMat.roughness = 0.35;
+        limbMat.metalness = 0.65;
+        limbMat.wireframe = false;
+
+        jointMat.color.set('#E2E8F0');
+        jointMat.emissive.set('#000000');
+        jointMat.emissiveIntensity = 0;
+        gridMat.opacity = 0.45;
+      }
+
+      // Tint ring accent amber when 90-degree tutting lock engages (or orange-cyan in hologram)
+      ringMat.color.set(isTuttingLockedRef.current ? '#F59E0B' : isHologram ? '#FF6B00' : '#06B6D4');
+      ringMat.emissive.set(isTuttingLockedRef.current ? '#D97706' : isHologram ? '#EA580C' : '#0891B2');
 
       for (let i = 0; i < RIG_BONE_PAIRS.length; i++) {
         const [a, b, r] = RIG_BONE_PAIRS[i];
@@ -414,7 +522,7 @@ export const ThreeRigViewport: React.FC<ThreeRigViewportProps> = ({
         const mesh = boneMeshes[i];
         mesh.position.copy(_mid);
         mesh.quaternion.copy(_quat);
-        const radiusScale = isMannequin ? r : r * 0.45;
+        const radiusScale = isMannequin ? r : isHologram ? r * 0.58 : r * 0.45;
         mesh.scale.set(radiusScale, len, radiusScale);
       }
 
@@ -424,7 +532,7 @@ export const ThreeRigViewport: React.FC<ThreeRigViewportProps> = ({
         _vecA.copy(smoothedPts[idx]);
         _vecA.y += yOffset;
         jointGroups[i].group.position.copy(_vecA);
-        jointGroups[i].group.scale.setScalar(isMannequin ? 1 : 0.65);
+        jointGroups[i].group.scale.setScalar(isMannequin ? 1 : isHologram ? 0.78 : 0.65);
       }
 
       // Head, Chest, Pelvis orientation & placement
@@ -474,8 +582,16 @@ export const ThreeRigViewport: React.FC<ThreeRigViewportProps> = ({
       }
     };
 
-    const tick = () => {
+    const xrTick = () => {
       if (disposed) return;
+      const delta = Math.min(0.05, clock.getDelta());
+      updateRigFromLandmarks(delta);
+      renderer.render(scene, camera);
+    };
+    xrTickRef.current = xrTick;
+
+    const tick = () => {
+      if (disposed || activeXrSessionRef.current) return;
       const delta = Math.min(0.05, clock.getDelta());
 
       updateRigFromLandmarks(delta);
@@ -502,14 +618,28 @@ export const ThreeRigViewport: React.FC<ThreeRigViewportProps> = ({
       }
     };
 
-    if (isSoftwareGl) {
-      afterDraw(tick);
-    } else {
-      frameId = requestAnimationFrame(tick);
-    }
+    const scheduleNextStandardFrame = () => {
+      if (disposed || activeXrSessionRef.current) return;
+      if (isSoftwareGl) {
+        afterDraw(tick);
+      } else {
+        frameId = requestAnimationFrame(tick);
+      }
+    };
+    resumeStandardLoopRef.current = scheduleNextStandardFrame;
+
+    scheduleNextStandardFrame();
 
     return () => {
       disposed = true;
+      xrTickRef.current = null;
+      resumeStandardLoopRef.current = null;
+      rendererRef.current = null;
+      renderer.setAnimationLoop(null);
+      if (activeXrSessionRef.current) {
+        activeXrSessionRef.current.end().catch(() => {});
+        activeXrSessionRef.current = null;
+      }
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
       ro.disconnect();
@@ -549,18 +679,51 @@ export const ThreeRigViewport: React.FC<ThreeRigViewportProps> = ({
         <div>
           <h2 className="text-sm font-semibold text-slate-100">03. 3D Skeletal Rig Viewport</h2>
           <p className="text-xs text-slate-400">
-            WebGL Studio · {rigMode === 'mannequin' ? 'Articulated Mannequin' : 'Wireframe Bones'}
+            WebGL Studio ·{' '}
+            {rigMode === 'mannequin'
+              ? 'Articulated Mannequin'
+              : rigMode === 'skeleton'
+              ? 'Wireframe Bones'
+              : 'XR Hologram Stage'}
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => setIsExpanded((v) => !v)}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md bg-white/[0.06] hover:bg-white/[0.12] text-slate-200 transition-colors whitespace-nowrap shrink-0"
-        >
-          {isExpanded ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
-          {isExpanded ? 'Exit Expand' : 'Expand 3D'}
-        </button>
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={handleToggleVr}
+            title={xrSupported ? 'Launch WebXR VR session' : 'Preview 3D Hologram / WebXR stage'}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+              xrActive
+                ? 'bg-amber-500 text-slate-950 font-semibold'
+                : 'bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30'
+            }`}
+          >
+            <Glasses className="w-3.5 h-3.5" />
+            {xrActive ? 'Exit VR' : xrSupported ? 'Enter VR' : 'XR Hologram'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsExpanded((v) => !v)}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md bg-white/[0.06] hover:bg-white/[0.12] text-slate-200 transition-colors whitespace-nowrap shrink-0"
+          >
+            {isExpanded ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+            {isExpanded ? 'Exit Expand' : 'Expand 3D'}
+          </button>
+        </div>
       </div>
+
+      {xrNotice && (
+        <div className="flex items-center justify-between gap-2 px-4 py-1.5 bg-[#0E1520] border-b border-white/[0.08] text-xs text-cyan-300">
+          <span>{xrNotice}</span>
+          <button
+            type="button"
+            onClick={() => setXrNotice(null)}
+            className="text-slate-400 hover:text-white text-[11px] whitespace-nowrap"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
 
       {/* Unobstructed 3D Canvas Stage + Collapsible Bottom Dock */}
       <div className="relative flex-1 min-h-[340px] bg-[#0A0D12]">
@@ -627,6 +790,17 @@ export const ThreeRigViewport: React.FC<ThreeRigViewportProps> = ({
                   }`}
                 >
                   Bones
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setRigMode('hologram')}
+                  className={`px-2 py-1 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 ${
+                    rigMode === 'hologram'
+                      ? 'bg-cyan-500 text-slate-950 font-semibold'
+                      : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  Hologram
                 </button>
               </div>
 

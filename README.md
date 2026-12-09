@@ -41,10 +41,10 @@ MotionVerse integrates an educational **Xbox GPU LCD Display Lab** exploring til
 ## End-to-End Ecosystem Architecture
 
 ```text
-====================================================================================================
+========================================================================================================
               VASUKI-INDICUS MOTIONVERSE (8-LANGUAGE PAN-INDIAN ARCHITECTURE)
-    YouTube Creator Sync  |  Three.js Motion Twin  |  160x144 LCD Framebuffer  |  Adobe & Game Rigs
-====================================================================================================
+   YouTube VLC Sync  |  Xbox & Game Engines  |  Adobe Audio/Visual Suite  |  AR/VR Spatial XR
+========================================================================================================
 
   [1. INPUT & REFERENCE LAYER]
    ├── Official YouTube IFrame API (VLC/MX Console: 0.25x–1.25x, ±1 Frame Step, A–B Beat Loop)
@@ -61,13 +61,23 @@ MotionVerse integrates an educational **Xbox GPU LCD Display Lab** exploring til
                                           │
           ┌───────────────────────────────┼───────────────────────────────┐
           ▼                               ▼                               ▼
-  [3A. DISPLAY ENGINE LAB]        [3B. GAME ENGINE BRIDGE]        [3C. ADOBE CREATIVE SUITE]
-   • MotionFramebuffer (160x144)   • In-Browser .BVH Export        • Adobe Character Animator
-   • 256x256 Tile-Map VRAM         • 75-Joint Python Converter       (Live Puppet & Mudra Rig)
-   • RGB565 / ARGB32 Scanout         (src/gati_to_xbox_bvh.py)     • Adobe After Effects & Mixamo
-   • lcd_compositor.hlsl           • Unreal Engine 5 & Unity         (Time-Synced youtube_sync_sec)
-====================================================================================================
+  [3A. DISPLAY & GAME RIGS]       [3B. ADOBE AUDIO/VISUAL SUITE]  [3C. AR/VR SPATIAL XR]
+   • MotionFramebuffer (160x144)   • After Effects .JSX Nulls      • Three.js XR Hologram Stage
+   • 256x256 Tile-Map VRAM           (Head, Wrists, Ankles VFX)      (Life-size Y-Up Meter Rigs)
+   • In-Browser & Python .BVH      • Premiere & Audition .CSV      • WebXR BrowserVR / Meta Quest
+     (src/gati_to_xbox_bvh.py)       SMPTE Beat & Lock Markers       • Unity XR / UE5 OpenXR /
+   • Unreal Engine 5 & Unity         (src/adobe_xr_bridge.py &         Apple visionOS RealityKit
+   • lcd_compositor.hlsl              src/premiere_marker_export.py)
+========================================================================================================
 ```
+
+### Audio/Visual Editing & AR/VR Spatial Simulation Stack
+
+| Layer | Software & SDK Stack | Role in Vasuki-Indicus MotionVerse |
+| :--- | :--- | :--- |
+| **Audio/Visual Editing & VFX** | Adobe Premiere Pro, Adobe After Effects, Adobe Audition, DaVinci Resolve | Syncs `youtube_sync_sec` timestamps to SMPTE beat markers (`.CSV`), overlays 75-joint HUD telemetry, and exports After Effects `.JSX` keyframe null trackers. |
+| **Browser-Native AR / VR** | WebXR Device API, Three.js XR, A-Frame, 8th Wall | Projects a life-size 3D Holographic Dance Rig directly in Chrome (`Hologram` stage + WebXR `Right-Handed-Meters-Y-Up` JSON) with zero app install required. |
+| **Console & Headset XR Engines** | Unity XR Interaction Toolkit, Unreal Engine 5 (OpenXR), Meta Quest SDK, Apple visionOS (RealityKit) | Imports `.BVH` skeletal animations onto MetaHumans or stylized avatars for immersive VR choreography coaching and spatial stage pre-viz. |
 
 ---
 
@@ -143,9 +153,11 @@ MotionVerse is an experimental research and educational platform. No claims are 
 │   ├── engine/
 │   │   ├── nrityaGatiYantra.ts         # Biomechanics & Trilingual Indic Dataset Engine
 │   │   ├── smoothingEngine.ts          # 1D Scalar Kalman Filter
-│   │   └── exporters.ts                # .BVH / .JSON / Python / HLSL Exporters + Validation
+│   │   └── exporters.ts                # .BVH / .JSON / .JSX / .CSV / Python / HLSL Exporters
 │   ├── components/                     # Studio, Three.js Rig, Display Lab, Takes & Docs Views
-│   └── gati_to_xbox_bvh.py             # 75-Joint (Body + Dual-Hand) Python BVH Converter
+│   ├── gati_to_xbox_bvh.py             # 75-Joint (Body + Dual-Hand) Python BVH Converter
+│   ├── adobe_xr_bridge.py              # After Effects .JSX Null Trackers & WebXR Hologram JSON
+│   └── premiere_marker_export.py       # Premiere Pro & Audition SMPTE Timecode Marker CSV
 ├── tests/
 │   └── framebuffer/
 │       ├── MotionFramebuffer.test.ts   # Bounds, projection & RGB565 unit tests

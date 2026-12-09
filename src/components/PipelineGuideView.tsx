@@ -91,6 +91,24 @@ const ADOBE_MATRIX = [
   },
 ];
 
+const AUDIO_VISUAL_XR_MATRIX = [
+  {
+    layer: 'Audio/Visual Editing & VFX',
+    stack: 'Adobe Premiere Pro, Adobe After Effects, Adobe Audition, DaVinci Resolve',
+    role: 'Syncs recorded MoCap timestamps (youtube_sync_sec) to musical beat markers via SMPTE .CSV, overlays glowing 75-joint HUD telemetry onto 4K dance reels, and exports After Effects .JSX keyframe null trackers.',
+  },
+  {
+    layer: 'Browser-Native AR / VR',
+    stack: 'WebXR Device API, Three.js XR, A-Frame, 8th Wall',
+    role: 'Projects a life-size 3D Holographic Dance Instructor directly into Chrome via the XR Hologram Stage or Meta Quest browser with meter-scale Right-Handed Y-Up JSON rigs—zero app install required.',
+  },
+  {
+    layer: 'Console & Headset XR Engines',
+    stack: 'Unity XR Interaction Toolkit, Unreal Engine 5 (OpenXR), Meta Quest SDK, Apple visionOS (RealityKit)',
+    role: 'Imports .BVH skeletal animations onto 3D MetaHumans or stylized VR avatars for immersive choreography coaching, interactive combat training, and spatial stage pre-visualization.',
+  },
+];
+
 const PAN_INDIAN_DICTIONARY = [
   {
     concept: 'Biomechanics Motion Engine',
@@ -355,6 +373,35 @@ export const PipelineGuideView: React.FC = () => {
 
       {/* Adobe Creative Cloud & 3D Matrix */}
       <div className="bg-[#11161F] border border-white/[0.08] rounded-xl overflow-hidden">
+        <div className="px-6 py-4 border-b border-white/[0.08]">
+          <h3 className="text-base font-semibold text-slate-100">
+            Audio/Visual Editing & AR/VR Spatial Simulation Stack
+          </h3>
+          <p className="text-xs text-slate-400 mt-0.5">
+            Bridges 75-joint biomechanical data into Adobe post-production (.JSX / SMPTE .CSV) and WebXR / OpenXR spatial simulation rigs.
+          </p>
+        </div>
+        <div className="overflow-x-auto border-b border-white/[0.08]">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="border-b border-white/[0.08] text-xs text-slate-400">
+                <th className="py-3 px-6 font-medium">Layer</th>
+                <th className="py-3 px-6 font-medium">Software & SDK Stack</th>
+                <th className="py-3 px-6 font-medium">Role in Vasuki-Indicus MotionVerse</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/[0.06] text-sm">
+              {AUDIO_VISUAL_XR_MATRIX.map((row) => (
+                <tr key={row.layer} className="hover:bg-white/[0.02]">
+                  <td className="py-3 px-6 text-slate-200 font-medium whitespace-nowrap">{row.layer}</td>
+                  <td className="py-3 px-6 text-xs text-cyan-300">{row.stack}</td>
+                  <td className="py-3 px-6 text-xs text-slate-400">{row.role}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
         <div className="px-6 py-4 border-b border-white/[0.08]">
           <h3 className="text-base font-semibold text-slate-100">
             Adobe Creative Cloud & 3D Integration Matrix

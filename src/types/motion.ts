@@ -80,7 +80,7 @@ export interface DanceStylePreset {
 export type ExportSchemaMode = 'trilingual' | 'standard';
 export type InputSourceMode = 'simulator' | 'webcam' | 'video';
 export type SmoothingMode = 'off' | 'balanced' | 'kalman';
-export type RigViewMode = 'mannequin' | 'skeleton';
+export type RigViewMode = 'mannequin' | 'skeleton' | 'hologram';
 export type CameraPreset = 'threeQuarter' | 'front' | 'side' | 'top';
 export type WorkspaceTab = 'studio' | 'display' | 'library' | 'export' | 'guide';
 
